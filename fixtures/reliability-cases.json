@@ -1,0 +1,38 @@
+[
+  {
+    "name": "mixed arrivals and infrastructure traffic",
+    "target": 0.9,
+    "records": [
+      {"path": "/arrivals", "status": 200, "latency_ms": 130, "timed_out": false},
+      {"path": "/arrivals", "status": 200, "latency_ms": 490, "timed_out": false},
+      {"path": "/arrivals", "status": 503, "latency_ms": 100, "timed_out": false},
+      {"path": "/arrivals", "status": null, "latency_ms": null, "timed_out": true},
+      {"path": "/health", "status": 200, "latency_ms": 5, "timed_out": false},
+      {"path": "/arrivals-cache", "status": 503, "latency_ms": 10, "timed_out": false}
+    ],
+    "expected": {"total": 4, "good": 2, "success_rate": 0.5, "budget_used": 5.0}
+  },
+  {
+    "name": "latency boundary and timeout with status",
+    "target": 0.75,
+    "records": [
+      {"path": "/arrivals", "status": 200, "latency_ms": 499, "timed_out": false},
+      {"path": "/arrivals", "status": 200, "latency_ms": 500, "timed_out": false},
+      {"path": "/arrivals", "status": 200, "latency_ms": 700, "timed_out": false},
+      {"path": "/arrivals", "status": 200, "latency_ms": 250, "timed_out": true}
+    ],
+    "expected": {"total": 4, "good": 1, "success_rate": 0.25, "budget_used": 3.0}
+  },
+  {
+    "name": "empty reporting window",
+    "target": 0.95,
+    "records": [{"path": "/health", "status": 200, "latency_ms": 5, "timed_out": false}],
+    "expected": {"total": 0, "good": 0, "success_rate": null, "budget_used": null}
+  },
+  {
+    "name": "all arrivals good",
+    "target": 0.95,
+    "records": [{"path": "/arrivals", "status": 200, "latency_ms": 150, "timed_out": false}],
+    "expected": {"total": 1, "good": 1, "success_rate": 1.0, "budget_used": 0.0}
+  }
+]
